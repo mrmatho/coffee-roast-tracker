@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Coffee Roast Tracker{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    
+    <!-- Header -->
+    <header class="bg-amber-900 text-white p-6">
+        <h1 class="text-3xl font-bold">☕ Coffee Roast Tracker</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white p-4 shadow">
+        <a href="{{ url_for('index') }}" class="mr-6 text-blue-600 hover:underline">All Roasts</a>
+        <a href="{{ url_for('create_roast') }}" class="text-blue-600 hover:underline">Add New Roast</a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>Coffee Roast Tracker - Built with Flask</p>
+    </footer>
+
+</body>
+</html>

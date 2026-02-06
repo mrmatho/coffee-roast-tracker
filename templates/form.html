@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Roast{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <a href="{{ url_for('index') }}" class="text-blue-600 hover:underline">&larr; Back to All Roasts</a>
+</div>
+
+<div class="bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6">{{ action }} Roast</h2>
+    
+    <form method="POST">
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Name:</label>
+            <input type="text" name="name" value="{{ roast.name if roast else '' }}" required 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Roast Level:</label>
+            <select name="roast_level" class="w-full border border-gray-300 p-2 rounded">
+                <option value="">Select...</option>
+                <option value="Light" {% if roast and roast.roast_level == 'Light' %}selected{% endif %}>Light</option>
+                <option value="Medium" {% if roast and roast.roast_level == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="Dark" {% if roast and roast.roast_level == 'Dark' %}selected{% endif %}>Dark</option>
+            </select>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Origin:</label>
+            <input type="text" name="origin" value="{{ roast.origin if roast else '' }}" 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Roast Date:</label>
+            <input type="date" name="roast_date" value="{{ roast.roast_date if roast else '' }}" 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Rating (1-10):</label>
+            <input type="number" name="rating" min="1" max="10" value="{{ roast.rating if roast else '' }}" 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Weight In (grams):</label>
+            <input type="number" name="weight_in" step="0.1" value="{{ roast.weight_in if roast else '' }}" 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Weight Out (grams):</label>
+            <input type="number" name="weight_out" step="0.1" value="{{ roast.weight_out if roast else '' }}" 
+                   class="w-full border border-gray-300 p-2 rounded">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 font-bold mb-2">Notes:</label>
+            <textarea name="notes" rows="4" class="w-full border border-gray-300 p-2 rounded">{{ roast.notes if roast else '' }}</textarea>
+        </div>
+        
+        <div class="space-x-2">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                Save
+            </button>
+            <a href="{{ url_for('index') }}" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600 inline-block">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

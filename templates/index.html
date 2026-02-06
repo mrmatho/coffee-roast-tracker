@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}All Roasts{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="text-2xl font-bold mb-2">My Coffee Roasts</h2>
+    <a href="{{ url_for('create_roast') }}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+        + Add New Roast
+    </a>
+</div>
+
+{% if roasts %}
+    <table class="w-full bg-white shadow rounded">
+        <thead class="bg-gray-200">
+            <tr>
+                <th class="p-3 text-left">Name</th>
+                <th class="p-3 text-left">Roast Level</th>
+                <th class="p-3 text-left">Origin</th>
+                <th class="p-3 text-left">Date</th>
+                <th class="p-3 text-left">Rating</th>
+                <th class="p-3 text-left">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for roast in roasts %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-3">
+                    <a href="{{ url_for('view_roast', roast_id=roast.id) }}" class="text-blue-600 hover:underline font-bold">
+                        {{ roast.name }}
+                    </a>
+                </td>
+                <td class="p-3">{{ roast.roast_level }}</td>
+                <td class="p-3">{{ roast.origin | with_flag }}</td>
+                <td class="p-3">{{ roast.roast_date }}</td>
+                <td class="p-3">
+                    {% if roast.rating %}
+                        ★ {{ roast.rating }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="p-3">
+                    <a href="{{ url_for('view_roast', roast_id=roast.id) }}" class="text-blue-600 hover:underline mr-2">View</a>
+                    <a href="{{ url_for('edit_roast', roast_id=roast.id) }}" class="text-green-600 hover:underline mr-2">Edit</a>
+                    <form method="POST" action="{{ url_for('delete_roast', roast_id=roast.id) }}" class="inline">
+                        <button type="submit" onclick="return confirm('Delete this roast?')" class="text-red-600 hover:underline">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="bg-white p-8 rounded shadow text-center">
+        <p class="text-xl mb-4">No roasts yet!</p>
+        <a href="{{ url_for('create_roast') }}" class="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700">
+            Add Your First Roast
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}
